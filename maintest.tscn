@@ -45,14 +45,14 @@ region_rect = Rect2(472.8, 335.6, 46.4, 50.4)
 transparent_bg = true
 oversampling_override = 1.0
 title = "DUBBABALL!"
-position = Vector2i(1409, 404)
-size = Vector2i(305, 600)
+position = Vector2i(1770, 560)
+size = Vector2i(180, 600)
 transient = true
 transient_to_focused = true
 unresizable = true
 transparent = true
-unfocusable = true
 script = ExtResource("11_wct6g")
+world_position = Vector2i(1770, 560)
 
 [node name="Camera2D" type="Camera2D" parent="Window" unique_id=1485066667]
 position = Vector2(1060, 566.993)
@@ -62,14 +62,14 @@ auto_translate_mode = 1
 transparent_bg = true
 oversampling_override = 1.0
 title = "DUBBABALL!"
-position = Vector2i(1335, 644)
-size = Vector2i(305, 360)
+position = Vector2i(1360, 560)
+size = Vector2i(240, 330)
 transient = true
 transient_to_focused = true
 unresizable = true
 transparent = true
-unfocusable = true
 script = ExtResource("11_wct6g")
+world_position = Vector2i(1360, 560)
 
 [node name="Camera2D" type="Camera2D" parent="Window2" unique_id=853703881]
 position = Vector2(1060, 566.993)
@@ -79,14 +79,14 @@ auto_translate_mode = 1
 transparent_bg = true
 oversampling_override = 1.0
 title = "DUBBABALL!"
-position = Vector2i(1304, 644)
-size = Vector2i(410, 360)
+position = Vector2i(1375, 930)
+size = Vector2i(393, 330)
 transient = true
 transient_to_focused = true
 unresizable = true
 transparent = true
-unfocusable = true
 script = ExtResource("11_wct6g")
+world_position = Vector2i(1375, 930)
 
 [node name="Camera2D" type="Camera2D" parent="Window3" unique_id=1170865047]
 position = Vector2(1060, 566.993)
@@ -96,16 +96,33 @@ auto_translate_mode = 1
 transparent_bg = true
 oversampling_override = 1.0
 title = "DUBBABALL!"
-position = Vector2i(1514, 839)
-size = Vector2i(200, 165)
+position = Vector2i(1600, 700)
+size = Vector2i(160, 150)
 transient = true
 transient_to_focused = true
 unresizable = true
 transparent = true
-unfocusable = true
 script = ExtResource("11_wct6g")
+world_position = Vector2i(1600, 700)
 
 [node name="Camera2D" type="Camera2D" parent="Window4" unique_id=1656124874]
+position = Vector2(1060, 566.993)
+
+[node name="ScoreWindow" type="Window" parent="."]
+auto_translate_mode = 1
+transparent_bg = true
+oversampling_override = 1.0
+title = "DUBBABALL!"
+position = Vector2i(1090, 1080)
+size = Vector2i(240, 170)
+transient = true
+transient_to_focused = true
+unresizable = true
+transparent = true
+script = ExtResource("11_wct6g")
+world_position = Vector2i(1090, 1080)
+
+[node name="Camera2D" type="Camera2D" parent="ScoreWindow"]
 position = Vector2(1060, 566.993)
 
 [node name="ball" type="RigidBody2D" parent="." unique_id=585601965]
@@ -114,9 +131,8 @@ position = Vector2(1856, 1022.99)
 physics_material_override = SubResource("PhysicsMaterial_vgw4o")
 continuous_cd = 2
 contact_monitor = true
-max_contacts_reported = 2000
+max_contacts_reported = 4
 script = ExtResource("2_4jxgs")
-start_pos = Vector2(1856, 1022.99)
 
 [node name="Sprite2D" type="Sprite2D" parent="ball" unique_id=1753036262]
 visibility_layer = 2
@@ -129,15 +145,51 @@ shape = SubResource("CircleShape2D_4jxgs")
 
 [node name="Camera2D" type="Camera2D" parent="ball" unique_id=329128616]
 
-[node name="scorekeeper" type="Node" parent="." unique_id=1570114361]
+[node name="scorekeeper" type="Node" parent="." unique_id=1570114361 node_paths=PackedStringArray("ball")]
 script = ExtResource("1_xh4do")
+ball = NodePath("../ball")
 
 [node name="Label" type="Label" parent="scorekeeper" unique_id=493072423]
-offset_left = 1111.0
-offset_top = 1157.99
-offset_right = 1171.0
-offset_bottom = 1180.99
-text = "SCORE: "
+offset_left = 1100.0
+offset_top = 1088.0
+offset_right = 1320.0
+offset_bottom = 1128.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
+text = "SCORE: 0"
+
+[node name="Balls" type="Label" parent="scorekeeper"]
+offset_left = 1100.0
+offset_top = 1130.0
+offset_right = 1320.0
+offset_bottom = 1162.0
+theme_override_colors/font_color = Color(0.905882, 0.403922, 0.733333, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "● ● ●"
+
+[node name="Status" type="Label" parent="scorekeeper"]
+offset_left = 1100.0
+offset_top = 1166.0
+offset_right = 1320.0
+offset_bottom = 1222.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 17
+text = "hold SPACE to launch"
+
+[node name="Controls" type="Label" parent="scorekeeper"]
+modulate = Color(1, 1, 1, 0.7)
+offset_left = 1100.0
+offset_top = 1222.0
+offset_right = 1320.0
+offset_bottom = 1244.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "← → flippers   R reset ball   Esc quit"
 
 [node name="Wall" type="StaticBody2D" parent="." unique_id=1165517030]
 position = Vector2(1808, 917.993)
@@ -291,7 +343,6 @@ freeze = true
 freeze_mode = 1
 continuous_cd = 2
 script = ExtResource("4_ci6pt")
-rotation_speed = 30.0
 max_rotation_angle = -45.0
 right = false
 
@@ -314,7 +365,6 @@ freeze = true
 freeze_mode = 1
 continuous_cd = 2
 script = ExtResource("4_ci6pt")
-rotation_speed = 30.0
 
 [node name="Sprite2D" type="Sprite2D" parent="right_bump" unique_id=679286765]
 position = Vector2(-47.4688, 9.42676)
@@ -398,7 +448,7 @@ script = ExtResource("9_d4x0g")
 ball = NodePath("../ball")
 min_force = 1000.0
 max_force = 3000.0
-oscillations_per_sec = 0.5
+oscillations_per_sec = 1.0
 
 [node name="ProgressBar" type="ProgressBar" parent="ball_launcher" unique_id=481538592]
 anchors_preset = 8
